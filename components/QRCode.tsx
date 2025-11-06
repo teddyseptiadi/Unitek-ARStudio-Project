@@ -1,4 +1,6 @@
 import React, { useEffect, useRef } from 'react';
+// FIX: Import 'types.ts' to make global types available.
+import '../types';
 
 interface QRCodeProps {
   url: string;

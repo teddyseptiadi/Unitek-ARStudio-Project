@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { GoogleGenAI, Type } from '@google/genai';
 import ModelPreviewAndQR from './ModelPreviewAndQR';
+// FIX: Import 'types.ts' to make global types available.
+import '../types';
 
 const CreateView: React.FC = () => {
     const [stream, setStream] = useState<MediaStream | null>(null);

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import ModelPreviewAndQR from './ModelPreviewAndQR';
 import { SAMPLE_MODELS } from '../constants';
+// FIX: Import 'types.ts' to make global types available.
+import '../types';
 
 interface ModelCardProps {
   model: ThreeDModel;

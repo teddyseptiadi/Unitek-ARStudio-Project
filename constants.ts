@@ -1,4 +1,5 @@
-// FIX: Removed the import for ThreeDModel as it is now a global type.
+// FIX: Import 'types.ts' to make global types available.
+import './types';
 
 export const SAMPLE_MODELS: ThreeDModel[] = [
   {

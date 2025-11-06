@@ -4,19 +4,19 @@
 // This is needed for the JSX namespace augmentation to correctly find `React.DetailedHTMLProps`.
 /// <reference types="react" />
 
-// qr-code-styling library is loaded via CDN
-declare const QRCodeStyling: any;
-
-interface ThreeDModel {
-  id: string;
-  name: string;
-  thumbnail: string;
-  url: string;
-  iosUrl?: string; // For USDZ format for iOS Quick Look
-}
-
 // Augment the JSX namespace for custom elements from Model-Viewer and A-Frame/AR.js
 declare global {
+  // qr-code-styling library is loaded via CDN
+  const QRCodeStyling: any;
+
+  interface ThreeDModel {
+    id: string;
+    name: string;
+    thumbnail: string;
+    url: string;
+    iosUrl?: string; // For USDZ format for iOS Quick Look
+  }
+
   namespace JSX {
     interface IntrinsicElements {
       'model-viewer': React.DetailedHTMLProps<
