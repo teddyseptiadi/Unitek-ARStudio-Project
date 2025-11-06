@@ -1,0 +1,7 @@
+{
+  "name": "AR Studio",
+  "description": "An application to select 3D models, generate a QR code, and view them in Augmented Reality on your mobile device.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
