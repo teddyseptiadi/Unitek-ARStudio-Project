@@ -1,37 +1,42 @@
 import React from 'react';
-// FIX: Removed the unnecessary import for '../types'. Global types are now automatically available.
-// import '../types';
+// FIX: Import 'types.ts' to make the global JSX namespace augmentations available.
+import '../types';
 
 interface ARViewProps {
   modelUrl: string;
-  iosModelUrl?: string;
+  iosModelUrl?: string; // No longer used by AR.js but kept for type consistency
 }
 
-const ARView: React.FC<ARViewProps> = ({ modelUrl, iosModelUrl }) => {
+const ARView: React.FC<ARViewProps> = ({ modelUrl }) => {
   return (
-    <div className="w-full h-screen relative bg-gray-800">
-      <model-viewer
-        src={modelUrl}
-        ios-src={iosModelUrl}
-        alt="A 3D model in AR"
-        ar
-        ar-modes="webxr scene-viewer quick-look"
-        camera-controls
-        auto-rotate
-        shadow-intensity="1"
-        style={{ width: '100%', height: '100%', position: 'absolute', top: 0, left: 0 }}
-      >
-        <button slot="ar-button" className="ar-button absolute bottom-8 right-8 bg-indigo-600 text-white rounded-full px-6 py-4 font-semibold shadow-lg hover:bg-indigo-700 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 focus:ring-offset-gray-900">
-          View in your space
-        </button>
-      </model-viewer>
+    <div className="w-full h-screen relative">
+      {/* The A-Frame scene is not a standard React component, so we use `dangerouslySetInnerHTML` 
+          as a workaround to inject the A-Frame markup. This avoids issues with React's diffing algorithm. */}
+      <div
+        className="w-full h-full"
+        dangerouslySetInnerHTML={{
+          __html: `
+            <a-scene embedded arjs='sourceType: webcam; debugUIEnabled: false;'>
+              <a-marker preset="hiro">
+                <a-entity
+                  gltf-model="url(${modelUrl})"
+                  scale="0.8 0.8 0.8"
+                  position="0 0.5 0"
+                  rotation="-90 0 0"
+                ></a-entity>
+              </a-marker>
+              <a-entity camera></a-entity>
+            </a-scene>
+          `,
+        }}
+      />
 
-      <div className="absolute top-4 left-4 max-w-sm bg-gray-900 bg-opacity-70 p-3 rounded-lg text-white text-sm md:text-base pointer-events-none">
+      <div className="absolute top-4 left-4 max-w-sm bg-gray-900 bg-opacity-70 p-3 rounded-lg text-white text-sm md:text-base pointer-events-none z-10">
         <h4 className="font-bold mb-1">AR Instructions</h4>
-        <p>Once AR loads, move your phone around to scan for a flat surface, then tap to place the object.</p>
+        <p>Point your camera at the Hiro marker to see the 3D model appear.</p>
       </div>
 
-       <a href="#" className="absolute top-4 right-4 bg-gray-900 bg-opacity-80 p-3 rounded-lg text-white text-sm md:text-base hover:bg-opacity-100 transition-opacity">
+       <a href="#" className="absolute top-4 right-4 bg-gray-900 bg-opacity-80 p-3 rounded-lg text-white text-sm md:text-base hover:bg-opacity-100 transition-opacity z-10">
         ← Back to Home
       </a>
     </div>

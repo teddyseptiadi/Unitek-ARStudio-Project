@@ -1,11 +1,11 @@
 import React from 'react';
 import QRCode from './QRCode';
-// FIX: Removed import for ThreeDModel as it is now available globally.
-// FIX: Removed the unnecessary import for '../types'. Global types are now automatically available.
-// import '../types';
+// FIX: Import 'types.ts' to make the global JSX namespace augmentations available.
+import '../types';
 
 const ModelPreviewAndQR: React.FC<{ model: ThreeDModel }> = ({ model }) => {
   const qrUrl = `${window.location.origin}${window.location.pathname}#/view?model=${encodeURIComponent(model.url)}${model.iosUrl ? `&ios_model=${encodeURIComponent(model.iosUrl)}` : ''}`;
+  const markerUrl = "https://jeromeetienne.github.io/AR.js/data/images/HIRO.png";
 
   return (
     <section className="mt-12 mb-8 animate-fade-in">
@@ -23,11 +23,26 @@ const ModelPreviewAndQR: React.FC<{ model: ThreeDModel }> = ({ model }) => {
             />
         </div>
         <div className="flex flex-col items-center md:items-start text-center md:text-left">
-          <h3 className="text-3xl font-extrabold text-white mb-2">Experience in AR!</h3>
-          <p className="text-gray-400 mb-6">Scan the QR code with your phone's camera to place the {model.name} in your own space.</p>
-          <div className="p-4 bg-gray-900 rounded-lg border border-gray-700">
-             <QRCode url={qrUrl} />
+          <h3 className="text-3xl font-extrabold text-white mb-2">Launch Marker-Based AR</h3>
+          <p className="text-gray-400 mb-6">
+            Follow these two steps to bring the {model.name} to life.
+          </p>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full">
+            <div className="flex flex-col items-center p-4 bg-gray-900 rounded-lg border border-gray-700">
+                <h4 className="font-bold text-lg mb-2 text-indigo-400">1. Scan QR Code</h4>
+                <p className="text-sm text-gray-400 mb-3">Open the AR camera on your phone.</p>
+                <QRCode url={qrUrl} />
+            </div>
+             <div className="flex flex-col items-center p-4 bg-gray-900 rounded-lg border border-gray-700">
+                <h4 className="font-bold text-lg mb-2 text-indigo-400">2. Show Marker</h4>
+                <p className="text-sm text-gray-400 mb-3">Point the camera at this image.</p>
+                <a href={markerUrl} target="_blank" title="Open marker in new tab">
+                  <img src={markerUrl} alt="AR Hiro Marker" className="w-[256px] h-[256px] object-contain p-4 bg-white rounded-md transition-transform transform hover:scale-105" />
+                </a>
+            </div>
           </div>
+
         </div>
       </div>
     </section>
